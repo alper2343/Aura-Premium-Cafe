@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | Premium Coffee Roasters</title>
+    <!-- Modern Fonts as defined in plan -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Local Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Persistent Film Grain Overlay for Cinematic Atmosphere -->
+    <div class="grain-overlay"></div>
+
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="logo">AURA</div>
+            <div class="nav-links">
+                <a href="#roastery">Roastery</a>
+                <a href="#menu">Menu</a>
+                <a href="#atmosphere">Atmosphere</a>
+                <button class="btn-primary">Reserve</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Apple-style Hero Reveal -->
+        <section id="hero" class="hero">
+            <div class="hero-image-wrapper">
+                <img src="assets/hero.png" alt="Luxury Espresso Machine" class="hero-image">
+            </div>
+            
+            <div class="hero-content">
+                <h1 class="hero-title">Mastery in Every Drop</h1>
+                <p class="hero-subtitle">Experience the zenith of espresso craftsmanship. Cinematic perfection in a cup.</p>
+                <button class="btn-ghost">Discover AURA</button>
+            </div>
+        </section>
+
+        <!-- GSAP ScrollTrigger Sequence -->
+        <section id="craft" class="craft">
+            <div class="craft-container">
+                <div class="craft-text">
+                    <h2 class="section-title">The Alchemy of Pure Bean</h2>
+                    <p class="section-desc">Sourced from the volcanic soils of legacy farms, roasted to absolute precision. Let the dark liquid gold flow.</p>
+                </div>
+                
+                <!-- Fixed Center Image during pinning -->
+                <div class="craft-image-wrapper">
+                    <img src="assets/beans.png" alt="Roasted Coffee Beans" class="craft-image">
+                </div>
+                
+                <div class="craft-floating-text">
+                    <h3 class="floating-word fl-1">Aroma</h3>
+                    <h3 class="floating-word fl-2">Body</h3>
+                    <h3 class="floating-word fl-3">Crema</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu" class="menu-section">
+            <div class="container">
+                <div class="menu-header">
+                    <h2 class="section-title">Culinary Art</h2>
+                    <p class="section-desc">Not just a cafe. A dining experience where every local ingredient performs.</p>
+                </div>
+
+                <!-- Tabs -->
+                <div class="menu-tabs">
+                    <button class="tab-btn active" data-target="tab-breakfast">KAHVALTI</button>
+                    <button class="tab-btn" data-target="tab-hot">EKSTRA SICAKLAR</button>
+                    <button class="tab-btn" data-target="tab-toasts">TOSTLAR</button>
+                </div>
+
+                <!-- Tab Contents -->
+                <div class="tab-content active" id="tab-breakfast">
+                    <div class="menu-grid">
+                        <div class="menu-info">
+                            <div class="menu-item-group">
+                                <div class="menu-item">
+                                    <div class="menu-item-header">
+                                        <h3>Serpme Kahvaltı (2 Kişilik)</h3>
+                                        <span class="price">900 ₺</span>
+                                    </div>
+                                    <p>Peynir Tabağı, Yeşillik Tabağı, Soğuk Tatlar, Sıcak Tatlar, Pot Çay & Türk Kahvesi İkramı</p>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-header">
+                                        <h3>Serpme Kahvaltı (3 Kişilik)</h3>
+                                        <span class="price">1300 ₺</span>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-header">
+                                        <h3>Serpme Kahvaltı (4 Kişilik)</h3>
+                                        <span class="price">1600 ₺</span>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-header">
+                                        <h3>Kahvaltı Tabağı (Tek Kişilik)</h3>
+                                        <span class="price">475 ₺</span>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-header">
+                                        <h3>Sıcak Kahvaltı (Tek Kişilik)</h3>
+                                        <span class="price">550 ₺</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-images">
+                            <img src="assets/breakfast.png" class="menu-float-img" alt="Luxury Breakfast">
+                            <img src="assets/media__1773668746724.png" class="menu-float-img offset" alt="Cheers">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-hot">
+                    <div class="menu-grid">
+                        <div class="menu-info">
+                            <div class="menu-item-group">
+                                <div class="menu-item"><div class="menu-item-header"><h3>Kavurmalı Yumurta</h3><span class="price">260 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Kasap Sucuklu Yumurta</h3><span class="price">220 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Sahanda Tereyağlı Yumurta</h3><span class="price">120 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Sahanda Kasap Sucuk</h3><span class="price">200 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Kalem Böreği (6 Adet)</h3><span class="price">170 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Pişi (4 Adet)</h3><span class="price">140 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Menemen</h3><span class="price">200 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Kaşarlı Omlet</h3><span class="price">190 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Sebzeli Omlet</h3><span class="price">210 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Şarküteri Omlet</h3><span class="price">230 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Mantarlı Omlet</h3><span class="price">210 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Mıhlama</h3><span class="price">240 ₺</span></div></div>
+                            </div>
+                        </div>
+                        <div class="menu-images">
+                            <img src="assets/media__1773668801446.png" class="menu-float-img" alt="Sausages">
+                            <img src="assets/media__1773668449467.jpg" class="menu-float-img offset" alt="Hot Dish">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-toasts">
+                    <div class="menu-grid">
+                        <div class="menu-info">
+                            <div class="menu-item-group">
+                                <div class="menu-item"><div class="menu-item-header"><h3>Kavurmalı Tost</h3><span class="price">320 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Karışık Tost</h3><span class="price">290 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Kasap Sucuklu Tost</h3><span class="price">270 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Jambonlu Tost</h3><span class="price">250 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Ege Otlu Tost</h3><span class="price">230 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Kaşarlı Tost</h3><span class="price">200 ₺</span></div></div>
+                            </div>
+                        </div>
+                        <div class="menu-images">
+                            <img src="assets/toast.png" class="menu-float-img" alt="Gourmet Toast">
+                            <img src="assets/media__1773668784621.png" class="menu-float-img offset" alt="Toast Prep">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Atmosphere Section with Parallax Image -->
+        <section id="atmosphere" class="atmosphere">
+            <div class="atmosphere-bg">
+                <img src="assets/atmosphere.png" alt="Cafe Atmosphere" class="parallax-bg">
+            </div>
+            <div class="atmosphere-content">
+                <h2 class="section-title">Where Time Stops</h2>
+                <div class="grid grid-asymmetric">
+                    <div class="atm-card">
+                        <p>Brutalist architecture meets organic warmth. Sink into the shadows, bask in the golden light. Not a cafe, but a sanctuary.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-main">
+                <h2 class="footer-logo">AURA</h2>
+                <p class="footer-desc">Experience the zenith of culinary craftsmanship.</p>
+            </div>
+            <div class="footer-contact">
+                <h3>Location</h3>
+                <p>Vali Rahmi Bey, 138. Sk. No:20<br>35380 Buca / İzmir</p>
+                <p class="tel"><a href="tel:05079567495" style="color:var(--color-primary);text-decoration:none;">0507 956 7495</a></p>
+            </div>
+            <div class="footer-social">
+                <h3>Connect</h3>
+                <a href="https://www.instagram.com/savour.tr/" target="_blank" class="social-link">Instagram</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AURA Premium Cafe & Restaurant.</p>
+        </div>
+    </footer>
+
+    <!-- GSAP via CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Our Custom Magic -->
+    <script src="main.js"></script>
+</body>
+</html>

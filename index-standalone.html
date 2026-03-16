@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | Premium Coffee Roasters</title>
+    <!-- Modern Fonts as defined in plan -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Local Stylesheet -->
+    <style>
+:root {
+  /* Ana Renkler */
+  --color-primary: #c8a96e; /* Luxury Gold */
+  --color-secondary: #e8d5b0;
+  --color-accent: #c8a96e;
+
+  /* Nötr Renkler */
+  --color-bg: #0a0a0a; /* Deep Cinematic Black */
+  --color-surface: #1a1a1a;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #a0a0a0;
+  --color-border: rgba(255, 255, 255, 0.1);
+
+  /* Spacing Sistemi (8px grid) */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+  --space-5xl: 128px;
+  --space-6xl: 192px;
+
+  /* Tipografi */
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Manrope', sans-serif;
+
+  /* Easing */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-apple: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+  overflow-x: hidden;
+  /* Koyu Gradient Mesh Başlangıcı */
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(200, 169, 110, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 85% 30%, rgba(200, 169, 110, 0.03) 0%, transparent 50%);
+}
+
+/* Noise overlay */
+.grain-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Typography */
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: clamp(3rem, 8vw + 1rem, 7rem); }
+h2 { font-size: clamp(2rem, 5vw + 1rem, 4.5rem); }
+h3 { font-size: clamp(1.5rem, 3vw + 1rem, 3rem); }
+
+/* Navigation */
+.nav {
+  position: fixed;
+  top: 0; width: 100%;
+  padding: var(--space-lg) 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: all 0.4s ease;
+}
+
+.nav.scrolled {
+  background: rgba(10, 10, 10, 0.85);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-md) 0;
+}
+
+.nav-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--space-2xl);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.nav-links {
+  display: flex;
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--color-text-primary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--color-primary);
+}
+
+/* Buttons */
+.btn-primary {
+  padding: 12px 24px;
+  background: var(--color-primary);
+  color: var(--color-bg);
+  border: none;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-out-expo);
+}
+
+.btn-primary:hover {
+  background: var(--color-secondary);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  padding: 16px 32px;
+  background: transparent;
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-ghost:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* Sections */
+section {
+  position: relative;
+}
+
+/* Hero Section */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 var(--space-2xl);
+  overflow: hidden;
+}
+
+.hero-image-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-image {
+  max-width: 60%;
+  height: auto;
+  object-fit: contain;
+  /* Blend the greyish background into true black */
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(circle at center, black 50%, transparent 90%);
+  mask-image: radial-gradient(circle at center, black 50%, transparent 90%);
+  /* Initial state for GSAP */
+  opacity: 0;
+  transform: scale(0.8) translateY(50px);
+}
+
+.hero-content {
+  z-index: 10;
+  margin-top: 20vh;
+  background: radial-gradient(ellipse at center, rgba(10,10,10,0.6) 0%, transparent 70%);
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+}
+
+.hero-title {
+  margin-bottom: var(--space-md);
+  text-shadow: 0 4px 20px rgba(0,0,0,0.9);
+  /* Text reveal setup */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+.hero-title .char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.hero-subtitle {
+  font-size: clamp(1.1rem, 1.5vw + 0.5rem, 1.5rem);
+  text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+  color: var(--color-text-secondary);
+  max-width: 600px;
+  margin: 0 auto var(--space-2xl) auto;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.hero .btn-ghost {
+  opacity: 0;
+}
+
+/* Craft Section - Apple Style Scroll */
+.craft {
+  padding: var(--space-6xl) 0;
+  background-color: var(--color-bg); /* Opaque for scrolling over hero */
+}
+
+.craft-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--space-2xl);
+  height: 300vh; /* space for scrolling */
+  position: relative;
+}
+
+.craft-text {
+  position: absolute;
+  top: 20vh;
+  left: var(--space-2xl);
+  max-width: 500px;
+  z-index: 20;
+}
+
+.craft-text .section-title {
+  color: var(--color-primary);
+  margin-bottom: var(--space-md);
+}
+
+.craft-text .section-desc {
+  font-size: 1.25rem;
+  color: var(--color-text-secondary);
+}
+
+.craft-image-wrapper {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.craft-image {
+  width: 50vw;
+  max-width: 800px;
+  object-fit: contain;
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+  mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+}
+
+.craft-floating-text {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.floating-word {
+  position: absolute;
+  font-family: var(--font-display);
+  color: var(--color-bg);
+  -webkit-text-stroke: 1px rgba(255,255,255,0.1);
+  font-size: 15vw;
+  opacity: 0.1;
+  text-transform: uppercase;
+}
+
+.fl-1 { top: 20%; left: -5%; }
+.fl-2 { top: 50%; right: -5%; text-align: right; }
+.fl-3 { top: 80%; left: 10%; }
+
+
+/* Menu Section */
+.menu-section {
+  padding: var(--space-6xl) 0;
+  background-color: var(--color-bg);
+  position: relative;
+  z-index: 15;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--space-2xl);
+}
+
+.menu-header {
+  text-align: center;
+  margin-bottom: var(--space-4xl);
+}
+
+.menu-header .section-title {
+  color: var(--color-primary);
+}
+
+.menu-header .section-desc {
+  color: var(--color-text-secondary);
+  font-size: 1.25rem;
+  max-width: 600px;
+  margin: var(--space-md) auto 0;
+}
+
+.menu-tabs {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-4xl);
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: var(--space-sm) var(--space-md);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+
+.tab-btn:hover {
+  color: var(--color-text-primary);
+}
+
+.tab-btn.active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}
+
+.tab-content {
+  display: none;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4xl);
+  align-items: center;
+}
+
+.menu-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.menu-item-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.menu-item {
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  padding-bottom: var(--space-md);
+}
+
+.menu-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xs);
+}
+
+.menu-item-header h3 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  letter-spacing: 0;
+  font-family: var(--font-display);
+}
+
+.menu-item-header .price {
+  font-size: 1.2rem;
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.menu-item p {
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+}
+
+/* Floating Images in Menu */
+.menu-images {
+  position: relative;
+  min-height: 600px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.menu-float-img {
+  position: absolute;
+  max-width: 60%;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+  filter: grayscale(10%) contrast(1.1);
+  transition: transform 0.5s var(--ease-out-expo);
+}
+
+.menu-float-img:hover {
+  transform: scale(1.05) translateY(-10px);
+  z-index: 5;
+}
+
+.menu-float-img.offset {
+  bottom: 10%;
+  right: 10%;
+  max-width: 50%;
+  z-index: 2;
+}
+
+.menu-float-img:not(.offset) {
+  top: 10%;
+  left: 10%;
+  z-index: 1;
+}
+
+
+/* Atmosphere Section */
+.atmosphere {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.atmosphere-bg {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 120%; /* larger for parallax */
+  z-index: 0;
+}
+
+.atmosphere-bg::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(to right, var(--color-bg) 0%, transparent 100%);
+}
+
+.parallax-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.8;
+  mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
+}
+
+.atmosphere-content {
+  position: relative;
+  z-index: 10;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--space-6xl) var(--space-2xl);
+  width: 100%;
+}
+
+.atmosphere .section-title {
+  margin-bottom: var(--space-3xl);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.grid-asymmetric {
+  grid-template-columns: 1fr 1.618fr; /* Golden ratio reverse */
+}
+
+.atm-card {
+  background: rgba(26, 26, 26, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-border);
+  padding: var(--space-3xl);
+  font-size: 1.5rem;
+  color: var(--color-text-secondary);
+  font-family: var(--font-display);
+  font-style: italic;
+}
+
+/* Footer */
+.footer {
+  padding: var(--space-6xl) var(--space-2xl) var(--space-lg);
+  background: #000;
+  border-top: 1px solid var(--color-border);
+  position: relative;
+  z-index: 20;
+}
+
+.footer-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--space-4xl);
+  margin-bottom: var(--space-4xl);
+}
+
+.footer-main .footer-logo {
+  color: var(--color-primary);
+  margin-bottom: var(--space-sm);
+  font-size: 2.5rem;
+}
+
+.footer-desc {
+  color: var(--color-text-secondary);
+  font-size: 1.1rem;
+}
+
+.footer h3 {
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  margin-bottom: var(--space-md);
+}
+
+.footer p, .footer .social-link {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-sm);
+  line-height: 1.8;
+  font-size: 0.95rem;
+}
+
+.footer .social-link {
+  text-decoration: none;
+  display: inline-block;
+  transition: color 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.footer .social-link:hover {
+  color: var(--color-primary);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: var(--space-2xl);
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.footer-bottom p {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+}
+
+/* Responsiveness */
+@media (max-width: 900px) {
+  .menu-grid, .footer-content {
+    grid-template-columns: 1fr;
+  }
+  .menu-images {
+    min-height: 400px;
+    margin-top: var(--space-2xl);
+  }
+  .menu-float-img, .menu-float-img.offset {
+    position: relative;
+    top: auto; left: auto; right: auto; bottom: auto;
+    max-width: 90%;
+    margin-bottom: var(--space-md);
+  }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .grid-asymmetric { grid-template-columns: 1fr; }
+  .hero-image { max-width: 90%; }
+  .craft-image { width: 90vw; }
+}
+
+</style>
+</head>
+<body>
+    <!-- Persistent Film Grain Overlay for Cinematic Atmosphere -->
+    <div class="grain-overlay"></div>
+
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="logo">AURA</div>
+            <div class="nav-links">
+                <a href="#roastery">Roastery</a>
+                <a href="#menu">Menu</a>
+                <a href="#atmosphere">Atmosphere</a>
+                <button class="btn-primary">Reserve</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Apple-style Hero Reveal -->
+        <section id="hero" class="hero">
+            <div class="hero-image-wrapper">
+                <img src="assets/hero.png" alt="Luxury Espresso Machine" class="hero-image">
+            </div>
+            
+            <div class="hero-content">
+                <h1 class="hero-title">Mastery in Every Drop</h1>
+                <p class="hero-subtitle">Experience the zenith of espresso craftsmanship. Cinematic perfection in a cup.</p>
+                <button class="btn-ghost">Discover AURA</button>
+            </div>
+        </section>
+
+        <!-- GSAP ScrollTrigger Sequence -->
+        <section id="craft" class="craft">
+            <div class="craft-container">
+                <div class="craft-text">
+                    <h2 class="section-title">The Alchemy of Pure Bean</h2>
+                    <p class="section-desc">Sourced from the volcanic soils of legacy farms, roasted to absolute precision. Let the dark liquid gold flow.</p>
+                </div>
+                
+                <!-- Fixed Center Image during pinning -->
+                <div class="craft-image-wrapper">
+                    <img src="assets/beans.png" alt="Roasted Coffee Beans" class="craft-image">
+                </div>
+                
+                <div class="craft-floating-text">
+                    <h3 class="floating-word fl-1">Aroma</h3>
+                    <h3 class="floating-word fl-2">Body</h3>
+                    <h3 class="floating-word fl-3">Crema</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu" class="menu-section">
+            <div class="container">
+                <div class="menu-header">
+                    <h2 class="section-title">Culinary Art</h2>
+                    <p class="section-desc">Not just a cafe. A dining experience where every local ingredient performs.</p>
+                </div>
+
+                <!-- Tabs -->
+                <div class="menu-tabs">
+                    <button class="tab-btn active" data-target="tab-breakfast">KAHVALTI</button>
+                    <button class="tab-btn" data-target="tab-hot">EKSTRA SICAKLAR</button>
+                    <button class="tab-btn" data-target="tab-toasts">TOSTLAR</button>
+                </div>
+
+                <!-- Tab Contents -->
+                <div class="tab-content active" id="tab-breakfast">
+                    <div class="menu-grid">
+                        <div class="menu-info">
+                            <div class="menu-item-group">
+                                <div class="menu-item">
+                                    <div class="menu-item-header">
+                                        <h3>Serpme Kahvaltı (2 Kişilik)</h3>
+                                        <span class="price">900 ₺</span>
+                                    </div>
+                                    <p>Peynir Tabağı, Yeşillik Tabağı, Soğuk Tatlar, Sıcak Tatlar, Pot Çay & Türk Kahvesi İkramı</p>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-header">
+                                        <h3>Serpme Kahvaltı (3 Kişilik)</h3>
+                                        <span class="price">1300 ₺</span>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-header">
+                                        <h3>Serpme Kahvaltı (4 Kişilik)</h3>
+                                        <span class="price">1600 ₺</span>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-header">
+                                        <h3>Kahvaltı Tabağı (Tek Kişilik)</h3>
+                                        <span class="price">475 ₺</span>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-header">
+                                        <h3>Sıcak Kahvaltı (Tek Kişilik)</h3>
+                                        <span class="price">550 ₺</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-images">
+                            <img src="assets/breakfast.png" class="menu-float-img" alt="Luxury Breakfast">
+                            <img src="assets/media__1773668746724.png" class="menu-float-img offset" alt="Cheers">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-hot">
+                    <div class="menu-grid">
+                        <div class="menu-info">
+                            <div class="menu-item-group">
+                                <div class="menu-item"><div class="menu-item-header"><h3>Kavurmalı Yumurta</h3><span class="price">260 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Kasap Sucuklu Yumurta</h3><span class="price">220 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Sahanda Tereyağlı Yumurta</h3><span class="price">120 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Sahanda Kasap Sucuk</h3><span class="price">200 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Kalem Böreği (6 Adet)</h3><span class="price">170 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Pişi (4 Adet)</h3><span class="price">140 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Menemen</h3><span class="price">200 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Kaşarlı Omlet</h3><span class="price">190 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Sebzeli Omlet</h3><span class="price">210 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Şarküteri Omlet</h3><span class="price">230 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Mantarlı Omlet</h3><span class="price">210 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Mıhlama</h3><span class="price">240 ₺</span></div></div>
+                            </div>
+                        </div>
+                        <div class="menu-images">
+                            <img src="assets/media__1773668801446.png" class="menu-float-img" alt="Sausages">
+                            <img src="assets/media__1773668449467.jpg" class="menu-float-img offset" alt="Hot Dish">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-toasts">
+                    <div class="menu-grid">
+                        <div class="menu-info">
+                            <div class="menu-item-group">
+                                <div class="menu-item"><div class="menu-item-header"><h3>Kavurmalı Tost</h3><span class="price">320 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Karışık Tost</h3><span class="price">290 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Kasap Sucuklu Tost</h3><span class="price">270 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Jambonlu Tost</h3><span class="price">250 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Ege Otlu Tost</h3><span class="price">230 ₺</span></div></div>
+                                <div class="menu-item"><div class="menu-item-header"><h3>Kaşarlı Tost</h3><span class="price">200 ₺</span></div></div>
+                            </div>
+                        </div>
+                        <div class="menu-images">
+                            <img src="assets/toast.png" class="menu-float-img" alt="Gourmet Toast">
+                            <img src="assets/media__1773668784621.png" class="menu-float-img offset" alt="Toast Prep">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Atmosphere Section with Parallax Image -->
+        <section id="atmosphere" class="atmosphere">
+            <div class="atmosphere-bg">
+                <img src="assets/atmosphere.png" alt="Cafe Atmosphere" class="parallax-bg">
+            </div>
+            <div class="atmosphere-content">
+                <h2 class="section-title">Where Time Stops</h2>
+                <div class="grid grid-asymmetric">
+                    <div class="atm-card">
+                        <p>Brutalist architecture meets organic warmth. Sink into the shadows, bask in the golden light. Not a cafe, but a sanctuary.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-main">
+                <h2 class="footer-logo">AURA</h2>
+                <p class="footer-desc">Experience the zenith of culinary craftsmanship.</p>
+            </div>
+            <div class="footer-contact">
+                <h3>Location</h3>
+                <p>Vali Rahmi Bey, 138. Sk. No:20<br>35380 Buca / İzmir</p>
+                <p class="tel"><a href="tel:05079567495" style="color:var(--color-primary);text-decoration:none;">0507 956 7495</a></p>
+            </div>
+            <div class="footer-social">
+                <h3>Connect</h3>
+                <a href="https://www.instagram.com/savour.tr/" target="_blank" class="social-link">Instagram</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AURA Premium Cafe & Restaurant.</p>
+        </div>
+    </footer>
+
+    <!-- GSAP via CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Our Custom Magic -->
+    <script>
+// Validate GSAP is loaded
+if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+    console.error("GSAP or ScrollTrigger is missing.");
+} else {
+    // Register ScrollTrigger
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Navigation Scroll Effect
+    const nav = document.querySelector('.nav');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            nav.classList.add('scrolled');
+        } else {
+            nav.classList.remove('scrolled');
+        }
+    });
+
+    // 1. Hero Reveal Animation (Page Load)
+    const tlHero = gsap.timeline({ defaults: { ease: "power4.out" } });
+
+    tlHero.to(".hero-image", {
+        opacity: 1,
+        scale: 1,
+        y: 0,
+        duration: 2.5,
+        filter: "drop-shadow(0 0 20px rgba(200,169,110,0.2))"
+    })
+    // Title split simulation
+    .to(".hero-title .char", {
+        opacity: 1,
+        y: 0,
+        stagger: 0.05,
+        duration: 1
+    }, "-=1.5")
+    .to(".hero-subtitle", {
+        opacity: 1,
+        y: 0,
+        duration: 1
+    }, "-=0.8")
+    .to(".hero .btn-ghost", {
+        opacity: 1,
+        duration: 0.5
+    }, "-=0.5");
+
+
+    // Helper for title splitting if not using SplitText (vanilla fallback)
+    const title = document.querySelector('.hero-title');
+    if (title) {
+        const text = title.textContent;
+        title.innerHTML = "";
+        text.split("").forEach(char => {
+            const span = document.createElement("span");
+            span.textContent = char === " " ? "\u00A0" : char;
+            span.className = "char";
+            // Initial state set in CSS, but GSAP takes over
+            title.appendChild(span);
+        });
+        
+        // Restart animation since we just injected spans
+        tlHero.restart();
+    }
+
+
+    // 2. Craft Section - Apple Style Scroll Reveal
+    // Pin the image and scale it up drastically as if moving *into* the bean
+    const craftSection = document.querySelector('.craft-container');
+    const craftImage = document.querySelector('.craft-image');
+
+    gsap.to(craftImage, {
+        scrollTrigger: {
+            trigger: craftSection,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 1,    // Smooth scrubbing, takes 1 second to "catch up" to the scrollbar
+            pin: ".craft-image-wrapper", // Pin the image wrapper
+        },
+        scale: 3.5, // Extreme zoom
+        opacity: 0.8,
+        filter: "drop-shadow(0 50px 100px rgba(0,0,0,0.8))",
+        ease: "none"
+    });
+
+    // Fade in descriptive texts while scrolling through the pinned section
+    const floatTexts = gsap.utils.toArray('.floating-word');
+    
+    // Calculate equal scroll segments for text reveals
+    const segment = 100 / (floatTexts.length + 1);
+
+    floatTexts.forEach((text, i) => {
+        gsap.fromTo(text, 
+            { opacity: 0, x: i % 2 === 0 ? -100 : 100 },
+            {
+                scrollTrigger: {
+                    trigger: craftSection,
+                    start: `${segment * (i + 1)}% center`,
+                    end: `${segment * (i + 1.5)}% center`,
+                    scrub: true
+                },
+                opacity: 0.15,
+                x: 0,
+                ease: "power2.out"
+            }
+        );
+        
+        // Fade them back out
+        gsap.to(text, {
+            scrollTrigger: {
+                trigger: craftSection,
+                start: `${segment * (i + 1.8)}% center`,
+                end: `${segment * (i + 2.2)}% center`,
+                scrub: true
+            },
+            opacity: 0,
+            y: -50,
+            ease: "power2.in"
+        });
+    });
+
+
+    // 3. Atmosphere Parallax
+    gsap.to(".parallax-bg", {
+        scrollTrigger: {
+            trigger: ".atmosphere",
+            start: "top bottom", // Top of atmosphere hits bottom of viewport
+            end: "bottom top",   // Bottom of atmosphere hits top of viewport
+            scrub: true
+        },
+        y: "20%", // Move image down slightly while scrolling past
+        ease: "none"
+    });
+
+    // Fade in Atmospheric text
+    gsap.from(".atm-card", {
+        scrollTrigger: {
+            trigger: ".atmosphere",
+            start: "top center",
+            toggleActions: "play none none reverse"
+        },
+        y: 100,
+        opacity: 0,
+        duration: 1.5,
+        ease: "power4.out"
+    });
+
+    // 4. Menu Tabs Interaction & Animation
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // Remove active classes
+            tabBtns.forEach(b => b.classList.remove('active'));
+            tabContents.forEach(c => {
+                c.classList.remove('active');
+                gsap.set(c, { opacity: 0, y: 20, display: "none" }); // Reset GSAP properties
+            });
+
+            // Add active class to clicked button
+            btn.classList.add('active');
+
+            // Show corresponding content
+            const targetId = btn.getAttribute('data-target');
+            const targetContent = document.getElementById(targetId);
+            
+            targetContent.classList.add('active');
+            gsap.set(targetContent, { display: "block" });
+            
+            // Animate in
+            gsap.to(targetContent, {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                ease: "power3.out"
+            });
+
+            // Animate the images inside the new tab
+            const images = targetContent.querySelectorAll('.menu-float-img');
+            gsap.fromTo(images, 
+                { opacity: 0, scale: 0.8, y: 50 },
+                { opacity: 1, scale: 1, y: 0, duration: 1, stagger: 0.2, ease: "back.out(1.7)" }
+            );
+        });
+    });
+
+    // Initialize first tab animation on scroll into view
+    ScrollTrigger.create({
+        trigger: ".menu-section",
+        start: "top center",
+        once: true,
+        onEnter: () => {
+            gsap.to("#tab-breakfast", { opacity: 1, y: 0, duration: 0.8 });
+            gsap.fromTo("#tab-breakfast .menu-float-img", 
+                { opacity: 0, scale: 0.8, y: 50 },
+                { opacity: 1, scale: 1, y: 0, duration: 1, stagger: 0.2, ease: "back.out(1.7)" }
+            );
+        }
+    });
+}
+
+</script>
+</body>
+</html>
+
